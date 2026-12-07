@@ -18,6 +18,10 @@ Everything you'd change lives in `src/content.ts`: projects, journey, certificat
 
 `src/assets/hero-masked.webp` is shown by default; `src/assets/hero-face.webp` shows through a small liquid blob (about 60 px) that follows the cursor and leaves dripping drops behind (see `LiquidPortrait.tsx`). Nothing plays on its own: on touch screens, tap or drag a finger over the portrait to reveal the face. The two are aligned to the same 1086×1448 frame, so a replacement pair must line up the same way.
 
+## Letter portal photo
+
+The letters under the hero show `src/assets/portal-default.webp`, a brightened copy of the hero photo. To use another photo, add `src/assets/portal.jpg` (or .png/.webp); a bright, detailed, landscape photo reads best inside the letters.
+
 ## Journey photos
 
 The photo strip under "My journey" is listed in `gallery` in `src/content.ts`. Each entry has a `photo` name; drop an image with that name into `src/assets/journey/` (for example `london.jpg` or `uel.webp`) and it replaces the placeholder card. Cards show only the photo, with no text; `alt` is the description screen readers read out. Portrait photos (4:5) around 600px wide work best. Add, remove or reorder entries in `gallery` to change the strip.
@@ -39,6 +43,7 @@ The photo strip under "My journey" is listed in `gallery` in `src/content.ts`. E
 | --- | --- | --- |
 | Floating nav | `Nav.tsx` | Highlights the section in view |
 | Hero | `Hero.tsx`, `LiquidPortrait.tsx` | Rotating headline, liquid reveal from masked portrait to face |
+| Letter portal | `LetterPortal.tsx` | Your name in huge letters with a photo showing through them; scrolling pans the photo and a mouse nudges it |
 | Things I've built | `Projects.tsx` | Cards open a details dialog (Esc closes) |
 | My journey | `Journey.tsx` | Education and Work experience fans, newest first (cards lift on hover, tap or focus), then a sideways-scrolling strip of photo-only cards |
 | Always learning | `Learning.tsx` | Certificate cards scatter in and can be dragged |

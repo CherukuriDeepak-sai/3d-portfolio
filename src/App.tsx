@@ -3,6 +3,7 @@ import { Conversation } from "./components/Conversation";
 import { Hero } from "./components/Hero";
 import { Journey } from "./components/Journey";
 import { Learning } from "./components/Learning";
+import { LetterPortal } from "./components/LetterPortal";
 import { Nav } from "./components/Nav";
 import { Projects } from "./components/Projects";
 import { Toolkit } from "./components/Toolkit";
@@ -19,6 +20,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <LetterPortal />
         <Projects />
         <Journey />
         <Learning />

@@ -86,7 +86,7 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ delay: i * 0.08, duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-            className="flex flex-col rounded-3xl bg-panel p-5"
+            className="flex min-w-0 flex-col rounded-3xl bg-panel p-5"
           >
             <div className="h-36 overflow-hidden rounded-2xl">
               <ProjectVisual kind={p.visual} />
