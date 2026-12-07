@@ -11,7 +11,6 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import face from "../assets/hero-face.webp";
 import masked from "../assets/hero-masked.webp";
 import { roles, site } from "../content";
-import { WarpGrid } from "./WarpGrid";
 
 const HOVER_RADIUS = 170;
 
@@ -86,7 +85,6 @@ function Portrait() {
         style={{ maskImage: mask, WebkitMaskImage: mask }}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <WarpGrid cell={44} />
     </div>
   );
 }
