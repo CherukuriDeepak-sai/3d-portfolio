@@ -23,7 +23,12 @@ export function LiquidPortrait() {
 
   useEffect(() => {
     const el = box.current;
-    if (!el || reduce || hovering) return;
+    if (!el || hovering) return;
+    // With reduced motion only the self-playing loop stops; the hover reveal answers the visitor, so it stays.
+    if (reduce) {
+      const settle = animate(radius, 0, { duration: 0.35 });
+      return () => settle.stop();
+    }
     // Idle: the liquid swells from the centre to show the face, then drains away.
     const full = el.clientHeight * 0.75;
     const loop = animate(radius, [null, 0, full, full, 0], {
@@ -38,7 +43,7 @@ export function LiquidPortrait() {
   useEffect(() => {
     const el = box.current;
     const canvas = canvasRef.current;
-    if (!el || !canvas || reduce) return;
+    if (!el || !canvas) return;
     const ctx = canvas.getContext("2d");
     const field = document.createElement("canvas");
     const fctx = field.getContext("2d", { willReadFrequently: true });
@@ -151,7 +156,7 @@ export function LiquidPortrait() {
       ro.disconnect();
       io.disconnect();
     };
-  }, [reduce, radius]);
+  }, [radius]);
 
   const fromMouse = (e: PointerEvent) => e.pointerType === "mouse" || e.pointerType === "pen";
   const track = (e: PointerEvent<HTMLDivElement>) => {
@@ -164,7 +169,7 @@ export function LiquidPortrait() {
     <div
       ref={box}
       onPointerEnter={(e) => {
-        if (!fromMouse(e) || reduce) return;
+        if (!fromMouse(e)) return;
         track(e);
         pointer.current.inside = true;
         setHovering(true);
@@ -172,20 +177,20 @@ export function LiquidPortrait() {
       }}
       onPointerMove={(e) => fromMouse(e) && track(e)}
       onPointerLeave={(e) => {
-        if (!fromMouse(e) || reduce) return;
+        if (!fromMouse(e)) return;
         pointer.current.inside = false;
         setHovering(false);
       }}
       className="portrait-fade relative h-full w-full"
     >
       <img
-        src={reduce ? face : masked}
+        src={masked}
         width={1086}
         height={1448}
         alt={`${site.name}, portrait`}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      {!reduce && <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />}
+      <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
     </div>
   );
 }
