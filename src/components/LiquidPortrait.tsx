@@ -1,44 +1,25 @@
-import { animate, useMotionValue, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { animate, useMotionValue } from "framer-motion";
+import { useEffect, useRef, type PointerEvent } from "react";
 import face from "../assets/hero-face.webp";
 import masked from "../assets/hero-masked.webp";
 import { site } from "../content";
 
-const HOVER_RADIUS = 125;
-const MASK_SCALE = 0.25; // metaball field is computed at quarter resolution, then smoothed up
+const RADIUS = 60;
+const MASK_SCALE = 0.5; // metaball field resolution relative to the portrait; half keeps a small blob crisp
 const LOW = 110; // field alpha where the liquid edge starts
 const HIGH = 150; // ...and where it is fully solid
 
 type Drop = { x: number; y: number; r: number; vy: number; life: number };
 
 // The masked photo sits underneath; the unmasked photo is painted through a gooey metaball mask
-// built from a wobbling head blob at the cursor plus a trail of drops that drip and shrink.
+// made of a wobbling blob at the pointer plus a trail of drops that merge, drip and shrink.
+// Nothing plays on its own: the reveal only follows a mouse, pen or dragging finger.
 export function LiquidPortrait() {
   const box = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const pointer = useRef({ x: 0, y: 0, inside: false });
+  const pointer = useRef({ x: 0, y: 0, inside: false, jump: false });
+  const lift = useRef(0);
   const radius = useMotionValue(0);
-  const reduce = useReducedMotion();
-  const [hovering, setHovering] = useState(false);
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el || hovering) return;
-    // With reduced motion only the self-playing loop stops; the hover reveal answers the visitor, so it stays.
-    if (reduce) {
-      const settle = animate(radius, 0, { duration: 0.35 });
-      return () => settle.stop();
-    }
-    // Idle: the liquid swells from the centre to show the face, then drains away.
-    const full = el.clientHeight * 0.75;
-    const loop = animate(radius, [null, 0, full, full, 0], {
-      duration: 6.5,
-      times: [0, 0.2, 0.5, 0.78, 1],
-      ease: "easeInOut",
-      repeat: Infinity,
-    });
-    return () => loop.stop();
-  }, [hovering, reduce, radius]);
 
   useEffect(() => {
     const el = box.current;
@@ -69,8 +50,6 @@ export function LiquidPortrait() {
       canvas.height = Math.round(h * dpr);
       field.width = Math.ceil(w * MASK_SCALE);
       field.height = Math.ceil(h * MASK_SCALE);
-      head.x = w / 2;
-      head.y = h * 0.47;
     };
 
     // Radial falloff to zero at 2r; summed fields cross the threshold at roughly r for a lone blob.
@@ -97,13 +76,20 @@ export function LiquidPortrait() {
       const t = now / 1000;
       const p = pointer.current;
       const R = radius.get();
-      head.x += ((p.inside ? p.x : w / 2) - head.x) * 0.2;
-      head.y += ((p.inside ? p.y : h * 0.47) - head.y) * 0.2;
+      if (p.jump) {
+        head.x = p.x;
+        head.y = p.y;
+        spawnedAt = { x: p.x, y: p.y };
+        p.jump = false;
+      } else if (p.inside) {
+        head.x += (p.x - head.x) * 0.25;
+        head.y += (p.y - head.y) * 0.25;
+      }
 
-      if (p.inside && Math.hypot(head.x - spawnedAt.x, head.y - spawnedAt.y) > 9) {
-        drops.push({ x: head.x, y: head.y, r: R * (0.42 + Math.random() * 0.2), vy: 0, life: 1 });
+      if (p.inside && Math.hypot(head.x - spawnedAt.x, head.y - spawnedAt.y) > 6) {
+        drops.push({ x: head.x, y: head.y, r: R * (0.55 + Math.random() * 0.3), vy: 0, life: 1 });
         spawnedAt = { x: head.x, y: head.y };
-        if (drops.length > 48) drops.shift();
+        if (drops.length > 60) drops.shift();
       }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -116,17 +102,17 @@ export function LiquidPortrait() {
       fctx.globalCompositeOperation = "lighter";
       for (let i = drops.length - 1; i >= 0; i--) {
         const d = drops[i];
-        d.life -= dt * 0.85;
-        d.vy += dt * 70;
+        d.life -= dt * 1.1;
+        d.vy += dt * 90;
         d.y += d.vy * dt;
         if (d.life <= 0) drops.splice(i, 1);
         else blob(d.x, d.y, d.r * d.life);
       }
-      blob(head.x, head.y, R * 0.7);
-      for (let i = 0; i < 5; i++) {
-        const a = (i * Math.PI * 2) / 5 + t * 0.7;
-        const dist = R * 0.34 * (0.55 + 0.45 * Math.sin(t * 1.9 + i * 1.7));
-        blob(head.x + Math.cos(a) * dist, head.y + Math.sin(a) * dist, R * 0.48);
+      blob(head.x, head.y, R * 0.75);
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2 + t * 1.1;
+        const dist = R * 0.5 * (0.5 + 0.5 * Math.sin(t * 2.6 + i * 1.9));
+        blob(head.x + Math.cos(a) * dist, head.y + Math.sin(a) * dist, R * 0.55);
       }
 
       const data = fctx.getImageData(0, 0, field.width, field.height);
@@ -158,30 +144,37 @@ export function LiquidPortrait() {
     };
   }, [radius]);
 
-  const fromMouse = (e: PointerEvent) => e.pointerType === "mouse" || e.pointerType === "pen";
   const track = (e: PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     pointer.current.x = e.clientX - rect.left;
     pointer.current.y = e.clientY - rect.top;
   };
+  const start = (e: PointerEvent<HTMLDivElement>) => {
+    window.clearTimeout(lift.current);
+    track(e);
+    pointer.current.inside = true;
+    pointer.current.jump = true;
+    animate(radius, RADIUS, { type: "spring", stiffness: 220, damping: 16 });
+  };
+  const stop = () => {
+    pointer.current.inside = false;
+    animate(radius, 0, { duration: 0.35, ease: "easeOut" });
+  };
+  const isTouch = (e: PointerEvent) => e.pointerType === "touch";
 
   return (
     <div
       ref={box}
-      onPointerEnter={(e) => {
-        if (!fromMouse(e)) return;
-        track(e);
-        pointer.current.inside = true;
-        setHovering(true);
-        animate(radius, HOVER_RADIUS, { type: "spring", stiffness: 160, damping: 18 });
+      onPointerEnter={(e) => !isTouch(e) && start(e)}
+      onPointerDown={(e) => isTouch(e) && start(e)}
+      onPointerMove={(e) => pointer.current.inside && track(e)}
+      onPointerLeave={(e) => !isTouch(e) && stop()}
+      onPointerUp={(e) => {
+        // A tap should still show a splash, so the liquid lingers briefly after the finger lifts.
+        if (isTouch(e)) lift.current = window.setTimeout(stop, 500);
       }}
-      onPointerMove={(e) => fromMouse(e) && track(e)}
-      onPointerLeave={(e) => {
-        if (!fromMouse(e)) return;
-        pointer.current.inside = false;
-        setHovering(false);
-      }}
-      className="portrait-fade relative h-full w-full"
+      onPointerCancel={stop}
+      className="portrait-fade relative h-full w-full touch-pan-y"
     >
       <img
         src={masked}
