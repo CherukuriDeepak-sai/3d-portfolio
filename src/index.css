@@ -57,24 +57,3 @@ section[id] {
     display: none;
   }
 }
-
-@layer utilities {
-  /* Letters as windows onto a photo: the image is clipped to the glyphs. */
-  .portal-size {
-    /* Anton: tall, heavy letters leave the most room for the photo. */
-    font-family: Anton, Impact, sans-serif;
-    font-weight: 400;
-    text-transform: uppercase;
-    font-size: clamp(4.5rem, 30vw, 30rem);
-    line-height: 0.9;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-  .portal-text {
-    background-size: 150% auto;
-    background-repeat: no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
