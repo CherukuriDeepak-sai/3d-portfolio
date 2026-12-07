@@ -27,6 +27,15 @@ section[id] {
 }
 
 @layer utilities {
+  .portrait-fade {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent),
+      linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, #000 70%, transparent),
+      linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+    mask-composite: intersect;
+  }
+
   .grid-bg {
     background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);

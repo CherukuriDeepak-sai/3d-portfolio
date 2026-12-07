@@ -1,27 +1,91 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import face from "../assets/hero-face.webp";
+import masked from "../assets/hero-masked.webp";
 import { roles, site } from "../content";
 import { WarpGrid } from "./WarpGrid";
 
+const HOVER_RADIUS = 170;
+
+// Masked portrait on the bottom; the unmasked photo (aligned to the same frame) shows through a circle.
 function Portrait() {
-  const [hasPhoto, setHasPhoto] = useState(true);
+  const box = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const [hovering, setHovering] = useState(false);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const r = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 260, damping: 28 });
+  const sy = useSpring(y, { stiffness: 260, damping: 28 });
+  const mask = useMotionTemplate`radial-gradient(circle ${r}px at ${sx}px ${sy}px, #000 55%, transparent 100%)`;
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    if (reduce) {
+      r.set(10000);
+      return;
+    }
+    if (hovering) return;
+    // Idle: reveal from the centre and close again, so touch screens see the effect too.
+    x.set(el.clientWidth / 2);
+    y.set(el.clientHeight * 0.47);
+    const full = el.clientHeight * 0.95;
+    const loop = animate(r, [null, 0, full, full, 0], {
+      duration: 6,
+      times: [0, 0.2, 0.5, 0.78, 1],
+      ease: "easeInOut",
+      repeat: Infinity,
+    });
+    return () => loop.stop();
+  }, [hovering, reduce, r, x, y]);
+
+  const fromMouse = (e: PointerEvent) => e.pointerType === "mouse" || e.pointerType === "pen";
+  const track = (e: PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    x.set(e.clientX - rect.left);
+    y.set(e.clientY - rect.top);
+  };
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-t-[999px]">
-      {hasPhoto ? (
-        <img
-          src="/profile.jpg"
-          alt={site.name}
-          onError={() => setHasPhoto(false)}
-          className="h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_65%,transparent)]"
-        />
-      ) : (
-        <div className="relative h-full w-full bg-[radial-gradient(120%_90%_at_50%_100%,#e11d48_0%,#5b0a26_35%,#0a0a12_70%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
-          <span className="absolute inset-0 grid place-items-center pb-10 font-mono text-[clamp(6rem,22vw,13rem)] font-bold leading-none tracking-tighter text-white/90">
-            DS
-          </span>
-        </div>
-      )}
+    <div
+      ref={box}
+      onPointerEnter={(e) => {
+        if (!fromMouse(e) || reduce) return;
+        track(e);
+        sx.jump(x.get());
+        sy.jump(y.get());
+        setHovering(true);
+        animate(r, HOVER_RADIUS, { type: "spring", stiffness: 180, damping: 22 });
+      }}
+      onPointerMove={(e) => fromMouse(e) && track(e)}
+      onPointerLeave={(e) => fromMouse(e) && !reduce && setHovering(false)}
+      className="portrait-fade relative h-full w-full"
+    >
+      <img
+        src={masked}
+        width={1086}
+        height={1448}
+        alt={`${site.name}, portrait`}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <motion.img
+        src={face}
+        width={1086}
+        height={1448}
+        alt=""
+        aria-hidden
+        style={{ maskImage: mask, WebkitMaskImage: mask }}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       <WarpGrid cell={44} />
     </div>
   );
@@ -65,12 +129,12 @@ export function Hero() {
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15, duration: 1, ease: [0.2, 0.8, 0.2, 1] }}
-        className="relative -mt-2 aspect-[4/3.6] w-full max-w-[640px]"
+        className="relative -mt-6 aspect-[3/4] w-full max-w-[560px]"
       >
         <Portrait />
       </motion.div>
 
-      <p className="relative z-10 -mt-8 max-w-md text-center text-lg text-white/70">
+      <p className="relative z-10 -mt-24 max-w-md text-center text-lg text-white/75">
         MSc Computer Science student in London, building with Python, AWS and deep learning.
       </p>
     </section>
