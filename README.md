@@ -16,7 +16,7 @@ Everything you'd change lives in `src/content.ts`: projects, journey, certificat
 
 ## Hero photos
 
-`src/assets/hero-masked.webp` is shown by default; `src/assets/hero-face.webp` is revealed in a circle that follows the cursor (and in a slow loop on touch screens). The two are aligned to the same 1086×1448 frame, so a replacement pair must line up the same way.
+`src/assets/hero-masked.webp` is shown by default; `src/assets/hero-face.webp` shows through a liquid blob that follows the cursor and leaves dripping drops behind (see `LiquidPortrait.tsx`). On touch screens the liquid swells and drains on a loop. The two are aligned to the same 1086×1448 frame, so a replacement pair must line up the same way.
 
 ## Sections
 
