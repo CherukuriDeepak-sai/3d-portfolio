@@ -40,7 +40,7 @@ The photo strip under "My journey" is listed in `gallery` in `src/content.ts`. E
 | Floating nav | `Nav.tsx` | Highlights the section in view |
 | Hero | `Hero.tsx`, `LiquidPortrait.tsx` | Rotating headline, liquid reveal from masked portrait to face |
 | Things I've built | `Projects.tsx` | Cards open a details dialog (Esc closes) |
-| My journey | `Journey.tsx` | Separate Education and Work experience fans (cards lift on hover, tap or focus), then a sideways-scrolling strip of photo cards |
+| My journey | `Journey.tsx` | Education and Work experience fans, newest first (cards lift on hover, tap or focus), then a sideways-scrolling strip of photo-only cards |
 | Always learning | `Learning.tsx` | Certificate cards scatter in and can be dragged |
 | Toolkit | `Toolkit.tsx` | Skill deck cycles with "Next group" |
 | Start a conversation | `Conversation.tsx` | FAQ bubbles expand into replies |

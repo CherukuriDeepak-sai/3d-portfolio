@@ -72,6 +72,7 @@ function Body({ stop }: { stop: Stop }) {
   );
 }
 
+// Stops arrive newest first; the first card sits on top of the fan.
 // One labelled fan of cards (large screens) or a stacked list (small screens).
 function Group({ title, icon: Icon, stops }: { title: string; icon: typeof FiBookOpen; stops: Stop[] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -116,7 +117,7 @@ function Group({ title, icon: Icon, stops }: { title: string; icon: typeof FiBoo
             offset={i - mid}
             gap={gap}
             spread={spread}
-            z={10 + i}
+            z={10 + stops.length - i}
             lifted={lifted === i}
             onLift={(on) => setLifted((cur) => (on ? i : cur === i ? null : cur))}
             onTap={() => setLifted((cur) => (cur === i ? null : i))}
@@ -177,17 +178,8 @@ function Gallery() {
   const scroll = (dir: number) => strip.current?.scrollBy({ left: dir * 420, behavior: "smooth" });
 
   return (
-    <div className="mt-20">
-      <div className="mx-auto flex max-w-6xl items-end justify-between gap-4 px-2">
-        <div>
-          <h3 className="flex items-center gap-3 font-mono text-2xl font-bold">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10">
-              <FiCamera size={18} />
-            </span>
-            Snapshots
-          </h3>
-          <p className="mt-2 text-sm text-white/60">Moments from Tirupati to London. Swipe or scroll sideways.</p>
-        </div>
+    <div className="mt-16">
+      <div className="mx-auto flex max-w-6xl justify-end px-2">
         <div className="hidden gap-2 sm:flex">
           <button
             onClick={() => scroll(-1)}

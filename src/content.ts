@@ -72,22 +72,23 @@ export type Stop = {
   color: string;
 };
 
+// Newest first: within each group the current role or course comes first and the oldest last.
 export const journey: Stop[] = [
   {
-    kind: "education",
-    org: "Sri Venkateswara University",
-    role: "Bachelor of Computer Applications",
-    when: "2021 – 2024",
-    text: "Studied computer applications in Tirupati, India, and wrote my first real programs.",
-    color: "#f5b942",
+    kind: "work",
+    org: "University of East London",
+    role: "Course Representative",
+    when: "Oct 2026 – present",
+    text: "Gather student feedback, turn it into clear, actionable issues for academic staff, and follow up until they're resolved.",
+    color: "#a78bfa",
   },
   {
     kind: "work",
-    org: "Maang Technologies",
-    role: "Python Developer Intern",
-    when: "Dec 2024 – Oct 2025",
-    text: "Built and maintained Django and Flask features from project requirements, debugged and tested code, and flagged blockers early to keep delivery on schedule.",
-    color: "#3ecf8e",
+    org: "Sainsbury's",
+    role: "Customer Assistant",
+    when: "May 2026 – present",
+    text: "Lead daily trading huddles, help keep shelf availability above 98.5%, and hold 100% HACCP and Health & Safety compliance with top audit marks.",
+    color: "#f26b1d",
   },
   {
     kind: "education",
@@ -99,19 +100,19 @@ export const journey: Stop[] = [
   },
   {
     kind: "work",
-    org: "Sainsbury's",
-    role: "Customer Assistant",
-    when: "May 2026 – present",
-    text: "Lead daily trading huddles, help keep shelf availability above 98.5%, and hold 100% HACCP and Health & Safety compliance with top audit marks.",
-    color: "#f26b1d",
+    org: "Maang Technologies",
+    role: "Python Developer Intern",
+    when: "Dec 2024 – Oct 2025",
+    text: "Built and maintained Django and Flask features from project requirements, debugged and tested code, and flagged blockers early to keep delivery on schedule.",
+    color: "#3ecf8e",
   },
   {
-    kind: "work",
-    org: "University of East London",
-    role: "Course Representative",
-    when: "Oct 2026 – present",
-    text: "Gather student feedback, turn it into clear, actionable issues for academic staff, and follow up until they're resolved.",
-    color: "#a78bfa",
+    kind: "education",
+    org: "Sri Venkateswara University",
+    role: "Bachelor of Computer Applications",
+    when: "2021 – 2024",
+    text: "Studied computer applications in Tirupati, India, and wrote my first real programs.",
+    color: "#f5b942",
   },
 ];
 
