@@ -18,6 +18,21 @@ Everything you'd change lives in `src/content.ts`: projects, journey, certificat
 
 `src/assets/hero-masked.webp` is shown by default; `src/assets/hero-face.webp` shows through a small liquid blob (about 60 px) that follows the cursor and leaves dripping drops behind (see `LiquidPortrait.tsx`). Nothing plays on its own: on touch screens, tap or drag a finger over the portrait to reveal the face. The two are aligned to the same 1086×1448 frame, so a replacement pair must line up the same way.
 
+## Journey photos
+
+The photo strip under "My journey" is listed in `gallery` in `src/content.ts`. Each entry has a `photo` name; drop an image with that name into `src/assets/journey/` (for example `london.jpg` or `uel.webp`) and it replaces the placeholder card. Square-ish photos around 600px wide work best. Add, remove or reorder entries in `gallery` to change the strip.
+
+| `photo` name | Caption |
+| --- | --- |
+| `tirupati` | Starting my BCA at Sri Venkateswara University (2021) |
+| `first-code` | Writing my first real programs (2022) |
+| `maang` | Python developer internship (2024) |
+| `london` | Moving to London for my MSc (2026) |
+| `uel` | MSc Computer Science (2026) |
+| `sainsburys` | Running the morning huddle (2026) |
+| `course-rep` | Course representative (2026) |
+| `recipe-genie` | Building Recipe Genie with my team (2026) |
+
 ## Sections
 
 | Section | Component | Interaction |
@@ -25,7 +40,7 @@ Everything you'd change lives in `src/content.ts`: projects, journey, certificat
 | Floating nav | `Nav.tsx` | Highlights the section in view |
 | Hero | `Hero.tsx`, `LiquidPortrait.tsx` | Rotating headline, liquid reveal from masked portrait to face |
 | Things I've built | `Projects.tsx` | Cards open a details dialog (Esc closes) |
-| My journey | `Journey.tsx` | Cards fan out on scroll and lift on hover, tap or focus |
+| My journey | `Journey.tsx` | Separate Education and Work experience fans (cards lift on hover, tap or focus), then a sideways-scrolling strip of photo cards |
 | Always learning | `Learning.tsx` | Certificate cards scatter in and can be dragged |
 | Toolkit | `Toolkit.tsx` | Skill deck cycles with "Next group" |
 | Start a conversation | `Conversation.tsx` | FAQ bubbles expand into replies |

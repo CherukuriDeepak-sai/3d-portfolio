@@ -63,10 +63,18 @@ export const projects: Project[] = [
   },
 ];
 
-export type Stop = { org: string; role: string; when: string; text: string; color: string };
+export type Stop = {
+  kind: "education" | "work";
+  org: string;
+  role: string;
+  when: string;
+  text: string;
+  color: string;
+};
 
 export const journey: Stop[] = [
   {
+    kind: "education",
     org: "Sri Venkateswara University",
     role: "Bachelor of Computer Applications",
     when: "2021 – 2024",
@@ -74,6 +82,7 @@ export const journey: Stop[] = [
     color: "#f5b942",
   },
   {
+    kind: "work",
     org: "Maang Technologies",
     role: "Python Developer Intern",
     when: "Dec 2024 – Oct 2025",
@@ -81,6 +90,7 @@ export const journey: Stop[] = [
     color: "#3ecf8e",
   },
   {
+    kind: "education",
     org: "University of East London",
     role: "MSc Computer Science with Industrial Placement",
     when: "2026 – 2028, expected",
@@ -88,6 +98,7 @@ export const journey: Stop[] = [
     color: "#2f7bf5",
   },
   {
+    kind: "work",
     org: "Sainsbury's",
     role: "Customer Assistant",
     when: "May 2026 – present",
@@ -95,12 +106,28 @@ export const journey: Stop[] = [
     color: "#f26b1d",
   },
   {
+    kind: "work",
     org: "University of East London",
     role: "Course Representative",
     when: "Oct 2026 – present",
     text: "Gather student feedback, turn it into clear, actionable issues for academic staff, and follow up until they're resolved.",
     color: "#a78bfa",
   },
+];
+
+// Small photo cards under the journey. To use a real photo, put a file named after `photo`
+// (any of .jpg, .jpeg, .png, .webp) in src/assets/journey/; until then a styled card shows instead.
+export type Snapshot = { photo: string; place: string; year: string; caption: string; color: string };
+
+export const gallery: Snapshot[] = [
+  { photo: "tirupati", place: "Tirupati, India", year: "2021", caption: "Starting my BCA at Sri Venkateswara University", color: "#f5b942" },
+  { photo: "first-code", place: "Tirupati, India", year: "2022", caption: "Writing my first real programs", color: "#e8a33a" },
+  { photo: "maang", place: "Maang Technologies", year: "2024", caption: "Python developer internship", color: "#3ecf8e" },
+  { photo: "london", place: "London, UK", year: "2026", caption: "Moving to London for my MSc", color: "#2f7bf5" },
+  { photo: "uel", place: "University of East London", year: "2026", caption: "MSc Computer Science", color: "#5b8ff9" },
+  { photo: "sainsburys", place: "Sainsbury's", year: "2026", caption: "Running the morning huddle", color: "#f26b1d" },
+  { photo: "course-rep", place: "University of East London", year: "2026", caption: "Course representative", color: "#a78bfa" },
+  { photo: "recipe-genie", place: "London, UK", year: "2026", caption: "Building Recipe Genie with my team", color: "#e11d48" },
 ];
 
 export type Cert = { issuer: string; title: string; glyph: string; bg: string; ink?: string };
