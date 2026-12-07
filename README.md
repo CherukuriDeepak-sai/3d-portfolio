@@ -23,7 +23,7 @@ Everything you'd change lives in `src/content.ts`: projects, journey, certificat
 | Section | Component | Interaction |
 | --- | --- | --- |
 | Floating nav | `Nav.tsx` | Highlights the section in view |
-| Hero | `Hero.tsx` | Rotating headline, grid that bends around the cursor |
+| Hero | `Hero.tsx`, `LiquidPortrait.tsx` | Rotating headline, liquid reveal from masked portrait to face |
 | Things I've built | `Projects.tsx` | Cards open a details dialog (Esc closes) |
 | My journey | `Journey.tsx` | Cards fan out on scroll and lift on hover or focus |
 | Always learning | `Learning.tsx` | Certificate cards scatter in and can be dragged |
