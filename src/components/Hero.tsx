@@ -13,7 +13,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative flex min-h-screen flex-col items-center overflow-hidden px-4 pt-28">
+    <section id="home" className="relative flex min-h-[100svh] flex-col items-center overflow-hidden px-4 pt-28">
       <h1 className="relative z-10 text-center text-[clamp(2.4rem,7vw,5rem)] font-semibold leading-[1.05] tracking-tight">
         <span className="sr-only">
           Hi, I'm {site.short}: {roles.join(", ")}.

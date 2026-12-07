@@ -1,25 +1,30 @@
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { journey, type Stop } from "../content";
 
-const SPREAD = 190;
+const SPREAD = 190; // gap between fanned cards on wide screens
+const CARD = 288;
 
 function FanCard({
   stop,
   offset,
+  gap,
   spread,
   lifted,
   onLift,
+  onTap,
   z,
 }: {
   stop: Stop;
   offset: number;
+  gap: number;
   spread: MotionValue<number>;
   lifted: boolean;
   onLift: (on: boolean) => void;
+  onTap: () => void;
   z: number;
 }) {
-  const x = useTransform(spread, (s) => offset * SPREAD * s);
+  const x = useTransform(spread, (s) => offset * gap * s);
   const rotate = useTransform(spread, (s) => offset * 7 * s);
   const y = useTransform(spread, (s) => Math.abs(offset) * 14 * s);
 
@@ -29,11 +34,14 @@ function FanCard({
         tabIndex={0}
         onHoverStart={() => onLift(true)}
         onHoverEnd={() => onLift(false)}
-        onFocus={() => onLift(true)}
+        // Touch screens have no hover, so a tap lifts the card and a second tap (or a tap elsewhere) drops it.
+        onTap={(e) => (e as PointerEvent).pointerType !== "mouse" && onTap()}
+        onFocus={(e) => e.currentTarget.matches(":focus-visible") && onLift(true)}
         onBlur={() => onLift(false)}
         animate={lifted ? { y: -48, rotate: -offset * 7, scale: 1.06 } : { y: 0, rotate: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 24 }}
-        className="h-full w-full rounded-3xl bg-[#232326] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
+        data-fan-card
+        className="h-full w-full cursor-pointer rounded-3xl bg-[#232326] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
       >
         <Body stop={stop} />
       </motion.article>
@@ -62,6 +70,25 @@ export function Journey() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const spread = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
   const mid = (journey.length - 1) / 2;
+  const [gap, setGap] = useState(SPREAD);
+
+  // Narrow the fan so the outer cards stay on screen at iPad widths (1024px and up).
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setGap(Math.min(SPREAD, (el.clientWidth - CARD - 112) / (2 * mid))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [mid]);
+
+  // A tap outside the fan drops a lifted card.
+  useEffect(() => {
+    if (lifted === null) return;
+    const drop = (e: globalThis.PointerEvent) =>
+      !(e.target as Element).closest?.("[data-fan-card]") && setLifted(null);
+    document.addEventListener("pointerdown", drop);
+    return () => document.removeEventListener("pointerdown", drop);
+  }, [lifted]);
 
   return (
     <section id="journey" className="overflow-hidden px-4 py-28">
@@ -72,6 +99,7 @@ export function Journey() {
           operations and student representation along the way.{" "}
           <strong className="font-semibold">I like work where technical and organisational skills both count.</strong>
         </p>
+        <p className="mt-2 hidden text-sm text-white/60 lg:block">Hover or tap a card to bring it forward.</p>
       </div>
 
       <div ref={ref} className="relative mx-auto mt-10 hidden h-[460px] max-w-6xl lg:block">
@@ -80,10 +108,12 @@ export function Journey() {
             key={stop.org + stop.role}
             stop={stop}
             offset={i - mid}
+            gap={gap}
             spread={spread}
             z={10 + i}
             lifted={lifted === i}
             onLift={(on) => setLifted((cur) => (on ? i : cur === i ? null : cur))}
+            onTap={() => setLifted((cur) => (cur === i ? null : i))}
           />
         ))}
       </div>

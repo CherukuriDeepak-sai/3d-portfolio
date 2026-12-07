@@ -25,12 +25,14 @@ Everything you'd change lives in `src/content.ts`: projects, journey, certificat
 | Floating nav | `Nav.tsx` | Highlights the section in view |
 | Hero | `Hero.tsx`, `LiquidPortrait.tsx` | Rotating headline, liquid reveal from masked portrait to face |
 | Things I've built | `Projects.tsx` | Cards open a details dialog (Esc closes) |
-| My journey | `Journey.tsx` | Cards fan out on scroll and lift on hover or focus |
+| My journey | `Journey.tsx` | Cards fan out on scroll and lift on hover, tap or focus |
 | Always learning | `Learning.tsx` | Certificate cards scatter in and can be dragged |
 | Toolkit | `Toolkit.tsx` | Skill deck cycles with "Next group" |
 | Start a conversation | `Conversation.tsx` | FAQ bubbles expand into replies |
 
 Motion respects the reduced-motion setting.
+
+Tablets are supported in both orientations. Hover styles only apply on devices that can hover, so taps on an iPad don't leave them stuck on. Every hover interaction also works with a tap, and the journey fan narrows to fit 1024px screens.
 
 ## Deploy
 
