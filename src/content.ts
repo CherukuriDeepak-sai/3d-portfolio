@@ -115,19 +115,20 @@ export const journey: Stop[] = [
   },
 ];
 
-// Small photo cards under the journey. To use a real photo, put a file named after `photo`
-// (any of .jpg, .jpeg, .png, .webp) in src/assets/journey/; until then a styled card shows instead.
-export type Snapshot = { photo: string; place: string; year: string; caption: string; color: string };
+// Small photo cards under the journey, shown without any text. To use a real photo, put a file named
+// after `photo` (any of .jpg, .jpeg, .png, .webp) in src/assets/journey/; until then a plain coloured card
+// shows instead. `alt` is read out by screen readers only.
+export type Snapshot = { photo: string; alt: string; color: string };
 
 export const gallery: Snapshot[] = [
-  { photo: "tirupati", place: "Tirupati, India", year: "2021", caption: "Starting my BCA at Sri Venkateswara University", color: "#f5b942" },
-  { photo: "first-code", place: "Tirupati, India", year: "2022", caption: "Writing my first real programs", color: "#e8a33a" },
-  { photo: "maang", place: "Maang Technologies", year: "2024", caption: "Python developer internship", color: "#3ecf8e" },
-  { photo: "london", place: "London, UK", year: "2026", caption: "Moving to London for my MSc", color: "#2f7bf5" },
-  { photo: "uel", place: "University of East London", year: "2026", caption: "MSc Computer Science", color: "#5b8ff9" },
-  { photo: "sainsburys", place: "Sainsbury's", year: "2026", caption: "Running the morning huddle", color: "#f26b1d" },
-  { photo: "course-rep", place: "University of East London", year: "2026", caption: "Course representative", color: "#a78bfa" },
-  { photo: "recipe-genie", place: "London, UK", year: "2026", caption: "Building Recipe Genie with my team", color: "#e11d48" },
+  { photo: "tirupati", alt: "Starting my BCA at Sri Venkateswara University", color: "#f5b942" },
+  { photo: "first-code", alt: "Writing my first real programs", color: "#e8a33a" },
+  { photo: "maang", alt: "Python developer internship", color: "#3ecf8e" },
+  { photo: "london", alt: "Moving to London for my MSc", color: "#2f7bf5" },
+  { photo: "uel", alt: "MSc Computer Science", color: "#5b8ff9" },
+  { photo: "sainsburys", alt: "Running the morning huddle", color: "#f26b1d" },
+  { photo: "course-rep", alt: "Course representative", color: "#a78bfa" },
+  { photo: "recipe-genie", alt: "Building Recipe Genie with my team", color: "#e11d48" },
 ];
 
 export type Cert = { issuer: string; title: string; glyph: string; bg: string; ink?: string };

@@ -146,38 +146,29 @@ function PhotoCard({ snap, i }: { snap: Snapshot; i: number }) {
   const tilt = [-4, 3, -2, 5, -3, 2, -5, 4][i % 8];
 
   return (
-    <motion.figure
+    <motion.div
       initial={{ opacity: 0, y: 40, rotate: 0 }}
       whileInView={{ opacity: 1, y: 0, rotate: tilt }}
       whileHover={{ rotate: 0, y: -10, scale: 1.05 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ type: "spring", stiffness: 200, damping: 18, delay: (i % 4) * 0.05 }}
-      className="w-44 shrink-0 snap-center rounded-2xl bg-white p-2 pb-3 text-black shadow-[0_20px_40px_rgba(0,0,0,0.55)] sm:w-48"
+      className="w-40 shrink-0 snap-center rounded-2xl bg-white p-2 shadow-[0_20px_40px_rgba(0,0,0,0.55)] sm:w-48"
     >
-      <div className="relative aspect-square overflow-hidden rounded-xl">
+      <div className="aspect-[4/5] overflow-hidden rounded-xl">
         {src ? (
-          <img src={src} alt={snap.caption} loading="lazy" className="h-full w-full object-cover" />
+          <img src={src} alt={snap.alt} loading="lazy" className="h-full w-full object-cover" />
         ) : (
           <div
-            aria-hidden
-            className="flex h-full w-full flex-col justify-between p-3"
+            role="img"
+            aria-label={snap.alt}
+            className="grid h-full w-full place-items-center"
             style={{ background: `linear-gradient(150deg, ${snap.color}, #111 115%)` }}
           >
-            <FiCamera className="text-white/70" size={18} />
-            <div>
-              <p className="font-mono text-4xl font-bold leading-none text-white/90">{snap.year}</p>
-              <p className="mt-1 text-xs font-medium leading-tight text-white/80">{snap.place}</p>
-            </div>
+            <FiCamera aria-hidden className="text-white/40" size={22} />
           </div>
         )}
       </div>
-      <figcaption className="mt-2 px-1">
-        <p className="text-[13px] font-semibold leading-snug">{snap.caption}</p>
-        <p className="text-[11px] text-black/55">
-          {snap.place} · {snap.year}
-        </p>
-      </figcaption>
-    </motion.figure>
+    </motion.div>
   );
 }
 

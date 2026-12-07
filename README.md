@@ -20,18 +20,18 @@ Everything you'd change lives in `src/content.ts`: projects, journey, certificat
 
 ## Journey photos
 
-The photo strip under "My journey" is listed in `gallery` in `src/content.ts`. Each entry has a `photo` name; drop an image with that name into `src/assets/journey/` (for example `london.jpg` or `uel.webp`) and it replaces the placeholder card. Square-ish photos around 600px wide work best. Add, remove or reorder entries in `gallery` to change the strip.
+The photo strip under "My journey" is listed in `gallery` in `src/content.ts`. Each entry has a `photo` name; drop an image with that name into `src/assets/journey/` (for example `london.jpg` or `uel.webp`) and it replaces the placeholder card. Cards show only the photo, with no text; `alt` is the description screen readers read out. Portrait photos (4:5) around 600px wide work best. Add, remove or reorder entries in `gallery` to change the strip.
 
-| `photo` name | Caption |
+| `photo` name | Description (screen readers only) |
 | --- | --- |
-| `tirupati` | Starting my BCA at Sri Venkateswara University (2021) |
-| `first-code` | Writing my first real programs (2022) |
-| `maang` | Python developer internship (2024) |
-| `london` | Moving to London for my MSc (2026) |
-| `uel` | MSc Computer Science (2026) |
-| `sainsburys` | Running the morning huddle (2026) |
-| `course-rep` | Course representative (2026) |
-| `recipe-genie` | Building Recipe Genie with my team (2026) |
+| `tirupati` | Starting my BCA at Sri Venkateswara University |
+| `first-code` | Writing my first real programs |
+| `maang` | Python developer internship |
+| `london` | Moving to London for my MSc |
+| `uel` | MSc Computer Science |
+| `sainsburys` | Running the morning huddle |
+| `course-rep` | Course representative |
+| `recipe-genie` | Building Recipe Genie with my team |
 
 ## Sections
 
