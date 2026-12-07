@@ -1,0 +1,37 @@
+# Deepak Sai Cherukuri – portfolio
+
+Personal portfolio built with React, TypeScript, Tailwind CSS and Framer Motion. The layout and motion follow sujitpradhan.com; all content comes from my CV.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-checks and builds to dist/
+```
+
+## Edit content
+
+Everything you'd change lives in `src/content.ts`: projects, journey, certificates, toolkit groups and FAQs.
+
+## Add your photo
+
+Put a portrait at `public/profile.jpg`. The hero shows it automatically; without it, the hero falls back to the DS monogram.
+
+## Sections
+
+| Section | Component | Interaction |
+| --- | --- | --- |
+| Floating nav | `Nav.tsx` | Highlights the section in view |
+| Hero | `Hero.tsx` | Rotating headline, grid that bends around the cursor |
+| Things I've built | `Projects.tsx` | Cards open a details dialog (Esc closes) |
+| My journey | `Journey.tsx` | Cards fan out on scroll and lift on hover or focus |
+| Always learning | `Learning.tsx` | Certificate cards scatter in and can be dragged |
+| Toolkit | `Toolkit.tsx` | Skill deck cycles with "Next group" |
+| Start a conversation | `Conversation.tsx` | FAQ bubbles expand into replies |
+
+Motion respects the reduced-motion setting.
+
+## Deploy
+
+`vercel.json` is set up for Vercel: import the repository at vercel.com, or run `vercel --prod`.
