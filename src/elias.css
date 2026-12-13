@@ -1,0 +1,9 @@
+/* Styles for the standalone Elias demo page only; the portfolio's src/index.css is not loaded here */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background: #f6f4f0;
+}
